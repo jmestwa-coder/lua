@@ -125,6 +125,17 @@ checkerror("out of limits", pack, "i0", 0)
 checkerror("out of limits", pack, "i" .. NB + 1, 0)
 checkerror("out of limits", pack, "!" .. NB + 1, 0)
 checkerror("%(17%) out of limits %[1,16%]", pack, "Xi" .. NB + 1)
+
+do  -- sizes larger than an 'int' are not truncated in the error message
+  local maxsize = (packsize("j") <= packsize("T")) and
+                      math.maxinteger or (1 << (packsize("T") * 8))
+  local size = 1 << 31  -- does not fit in an 'int'
+  if size > 0 and size < maxsize then
+    checkerror("%(" .. size .. "%) out of limits", pack, "i" .. size, 0)
+    checkerror("%(" .. size .. "%) out of limits", pack, "!" .. size)
+  end
+end
+
 checkerror("invalid format option 'r'", pack, "i3r", 0)
 checkerror("16%-byte integer", unpack, "i16", string.rep('\3', 16))
 checkerror("not power of 2", pack, "!4i3", 0);

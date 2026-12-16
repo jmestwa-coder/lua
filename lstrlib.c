@@ -1477,7 +1477,8 @@ static unsigned getnumlimit (Header *h, const char **fmt, size_t df) {
   size_t sz = getnum(fmt, df);
   if (l_unlikely((sz - 1u) >= MAXINTSIZE))
     return cast_uint(luaL_error(h->L,
-               "integral size (%d) out of limits [1,%d]", sz, MAXINTSIZE));
+               "integral size (%I) out of limits [1,%d]",
+               cast_st2S(sz), MAXINTSIZE));
   return cast_uint(sz);
 }
 
